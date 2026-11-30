@@ -114,7 +114,7 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Ping All Contacts"
         app:srcCompat="@drawable/ping"
-        app:backgroundTint="#45FFFFFF"
+        app:backgroundTint="#30D158"
         app:elevation="0dp"
         app:tint="#FFFFFF"
         android:visibility="gone" />
@@ -127,7 +127,7 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Scan QR Code"
         app:srcCompat="@drawable/qr_glass"
-        app:backgroundTint="#45FFFFFF"
+        app:backgroundTint="#30D158"
         app:elevation="0dp"
         app:tint="#FFFFFF"
         android:visibility="gone" />
@@ -140,7 +140,7 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Show QR Code"
         app:srcCompat="@drawable/qr_code"
-        app:backgroundTint="#45FFFFFF"
+        app:backgroundTint="#30D158"
         app:elevation="0dp"
         app:tint="#FFFFFF"
         android:visibility="gone" />
@@ -151,7 +151,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
-        app:backgroundTint="#45FFFFFF"
+        app:backgroundTint="#30D158"
         app:elevation="0dp"
         app:tint="#FFFFFF"
         android:contentDescription="Contact Actions"

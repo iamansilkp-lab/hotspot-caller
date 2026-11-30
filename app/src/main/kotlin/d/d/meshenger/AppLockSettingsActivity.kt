@@ -72,6 +72,8 @@ class AppLockSettingsActivity : BaseActivity() {
             AppLock.setBiometric(this, checked)
         }
 
+        findViewById<Button>(R.id.lockDelayButton).setOnClickListener { showDelayDialog() }
+
         findViewById<Button>(R.id.changePinButton).setOnClickListener {
             askPin(LockActivity.MODE_VERIFY) {
                 askPinLater { askPin(LockActivity.MODE_SETUP) {
@@ -101,6 +103,29 @@ class AppLockSettingsActivity : BaseActivity() {
         window.decorView.post { action() }
     }
 
+    private fun delayLabel(seconds: Int): String {
+        return when (seconds) {
+            0 -> getString(R.string.lock_delay_now)
+            60 -> getString(R.string.lock_delay_one_minute)
+            in 1..59 -> getString(R.string.lock_delay_seconds, seconds)
+            else -> getString(R.string.lock_delay_minutes, seconds / 60)
+        }
+    }
+
+    private fun showDelayDialog() {
+        val values = intArrayOf(0, 15, 30, 60, 300, 900, 1800)
+        val labels = values.map { delayLabel(it) }.toTypedArray()
+        val current = values.indexOf(AppLock.delaySeconds(this)).coerceAtLeast(0)
+        androidx.appcompat.app.AlertDialog.Builder(this, R.style.AlertDialogTheme)
+            .setTitle(R.string.lock_delay_title)
+            .setSingleChoiceItems(labels, current) { dialog, which ->
+                AppLock.setDelaySeconds(this, values[which])
+                dialog.dismiss()
+                refresh()
+            }
+            .show()
+    }
+
     private fun refresh() {
         updating = true
         val enabled = AppLock.isEnabled(this)
@@ -111,6 +136,9 @@ class AppLockSettingsActivity : BaseActivity() {
         biometricSwitch.isChecked = enabled && available && AppLock.biometricEnabled(this)
         biometricHint.visibility = if (enabled && !available) View.VISIBLE else View.GONE
 
+        val delayButton = findViewById<Button>(R.id.lockDelayButton)
+        delayButton.isEnabled = enabled
+        delayButton.text = delayLabel(AppLock.delaySeconds(this))
         findViewById<Button>(R.id.changePinButton).isEnabled = enabled
         findViewById<Button>(R.id.lockNowButton).isEnabled = enabled
         updating = false

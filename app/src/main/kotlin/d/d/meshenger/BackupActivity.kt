@@ -89,6 +89,7 @@ class BackupActivity : BaseActivity(), ServiceConnection {
             val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
             intent.addCategory(Intent.CATEGORY_OPENABLE)
             intent.type = "application/json"
+            AppLock.allowExternal()
             importFileLauncher.launch(intent)
         }
 
@@ -97,6 +98,7 @@ class BackupActivity : BaseActivity(), ServiceConnection {
             intent.addCategory(Intent.CATEGORY_OPENABLE)
             intent.putExtra(Intent.EXTRA_TITLE, "meshenger-backup.json")
             intent.type = "application/json"
+            AppLock.allowExternal()
             exportFileLauncher.launch(intent)
         }
     }

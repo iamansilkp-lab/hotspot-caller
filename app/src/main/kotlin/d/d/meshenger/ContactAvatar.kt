@@ -30,15 +30,14 @@ import kotlin.math.min
 object ContactAvatar {
     private val cache = LruCache<String, Bitmap>(32)
 
+    // iPhone-style grey initials circles
     private val palette = intArrayOf(
-        Color.parseColor("#5E7CE2"),
-        Color.parseColor("#34A853"),
-        Color.parseColor("#E8710A"),
-        Color.parseColor("#B93BC2"),
-        Color.parseColor("#0097A7"),
-        Color.parseColor("#D93F5C"),
-        Color.parseColor("#6D5BD0"),
-        Color.parseColor("#5F6B7A")
+        Color.parseColor("#636366"),
+        Color.parseColor("#6E6E73"),
+        Color.parseColor("#58585D"),
+        Color.parseColor("#7A7A80"),
+        Color.parseColor("#4E4E53"),
+        Color.parseColor("#68686D")
     )
 
     fun key(publicKey: ByteArray): String {

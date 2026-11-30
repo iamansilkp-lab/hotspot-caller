@@ -45,6 +45,7 @@ class QRShowActivity : BaseActivity(), ServiceConnection {
             intent.addCategory(Intent.CATEGORY_OPENABLE)
             intent.putExtra(Intent.EXTRA_TITLE, "${contact.name}_qr-code.png")
             intent.type = "image/png"
+            AppLock.allowExternal()
             exportFileLauncher.launch(intent)
         }
 
@@ -54,6 +55,7 @@ class QRShowActivity : BaseActivity(), ServiceConnection {
                 val intent = Intent(Intent.ACTION_SEND)
                 intent.putExtra(Intent.EXTRA_TEXT, data)
                 intent.type = "text/plain"
+                AppLock.allowExternal()
                 startActivity(intent)
                 finish()
             } catch (e: Exception) {

@@ -17,8 +17,8 @@ import java.security.SecureRandom
  * The PIN is stored only as a salted SHA-256 hash.
  */
 object AppLock {
-    // after leaving the app, it asks again once this much time has passed
-    private const val GRACE_MS = 15_000L
+    // shortest time away that counts as leaving (screen rotation must not lock the app)
+    private const val MIN_AWAY_MS = 1_500L
     private const val MAX_ATTEMPTS = 5
     private const val LOCKOUT_MS = 30_000L
 
@@ -32,6 +32,9 @@ object AppLock {
     @Volatile
     var lockShowing = false
 
+    @Volatile
+    private var externalUntil = 0L
+
     private var failedAttempts = 0
     private var lockedUntil = 0L
 
@@ -41,6 +44,19 @@ object AppLock {
     private fun hash(salt: String, pin: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest((salt + pin).toByteArray())
         return Utils.byteArrayToHexString(digest)
+    }
+
+    // 0 = lock as soon as the app is left
+    fun delaySeconds(context: Context): Int = prefs(context).getInt("lock_delay_s", 0)
+
+    fun setDelaySeconds(context: Context, seconds: Int) {
+        prefs(context).edit().putInt("lock_delay_s", seconds).apply()
+    }
+
+    // Call before opening a system screen (photo picker, Bluetooth settings, share sheet),
+    // so coming back from it does not ask for the PIN.
+    fun allowExternal() {
+        externalUntil = SystemClock.elapsedRealtime() + 120_000L
     }
 
     fun hasPin(context: Context) = prefs(context).getString("lock_pin_hash", null) != null
@@ -124,7 +140,14 @@ object AppLock {
         if (!unlocked) {
             return true
         }
-        if (backgroundedAt != 0L && SystemClock.elapsedRealtime() - backgroundedAt > GRACE_MS) {
+        val now = SystemClock.elapsedRealtime()
+        if (externalUntil > now) {
+            externalUntil = 0L
+            backgroundedAt = 0L
+            return false
+        }
+        val limit = maxOf(delaySeconds(context) * 1000L, MIN_AWAY_MS)
+        if (backgroundedAt != 0L && now - backgroundedAt > limit) {
             unlocked = false
             return true
         }

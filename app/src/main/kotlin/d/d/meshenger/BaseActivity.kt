@@ -100,6 +100,14 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
+    override fun onDestroy() {
+        super.onDestroy()
+        // the app was closed (back button or swiped away): lock it right away
+        if (requiresLock && isFinishing && !isChangingConfigurations && startedCount == 0) {
+            AppLock.lockNow()
+        }
+    }
+
     companion object {
         private var startedCount = 0
 

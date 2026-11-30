@@ -34,7 +34,7 @@
             android:id="@+id/widgetStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#B3FFFFFF"
+            android:textColor="#8E8E93"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -129,7 +129,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textColor="#B3FFFFFF"
+            android:textColor="#8E8E93"
             android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>

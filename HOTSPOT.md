@@ -18,8 +18,8 @@ Everything else (QR pairing, encryption, WebRTC calls, Bluetooth headset routing
 - `SpeedDial.kt`: after scanning a QR code the app offers to put the contact on the home screen; long-press a contact > "Add to home screen" does the same, and the first contacts also appear when long-pressing the app icon. The shortcut opens the app and starts the call.
 - Name "Hotspot Caller" and a new icon (`src/hotspot/res`).
 
-## Glass-morphism design
-Dark, translucent look on every screen: `glass_bg.xml` (gradient with soft light blobs, used as the window background), `glass_card.xml`, `glass_pill.xml`, `glass_dialog.xml`, `glass_button.xml`, and theme styles in `values/themes.xml` and `values/styles.xml` (popup menus, dialogs, tabs). The app is dark-only now; the old Night Mode setting no longer changes colors.
+## Black dark design (v1.4.0; v1.1.0 to v1.3.0 had a blue glass look)
+Black iPhone-style dark look on every screen: `glass_bg.xml` (near-black background; the `glass_*` drawable names are kept from the earlier design), `glass_card.xml`, `glass_pill.xml`, `glass_dialog.xml`, `glass_button.xml`, and theme styles in `values/themes.xml` and `values/styles.xml` (popup menus, dialogs, tabs). The app is dark-only now; the old Night Mode setting no longer changes colors.
 
 ## Bluetooth mode, widget and notification controls
 - `BtCall.kt`: Bluetooth calls. Paired phones connect over a Bluetooth (RFCOMM) socket; messages CALL / ACCEPT / HANGUP / AUDIO; audio is 16 kHz mono G.711 mu-law (128 kbit/s) with echo cancellation and noise suppression when the phone offers them. Only paired phones may call.

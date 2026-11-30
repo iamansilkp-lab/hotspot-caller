@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:gravity="center"
-            android:textColor="#B3FFFFFF"
+            android:textColor="#8E8E93"
             android:textSize="18sp" />
 
         <TextView
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="@string/bt_call_via"
-            android:textColor="#80FFFFFF"
+            android:textColor="#636366"
             android:textSize="13sp" />
     </LinearLayout>
 

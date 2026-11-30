@@ -83,7 +83,7 @@ class ContactDetailsActivity : BaseActivity(), ServiceConnection {
 
         contactNameEdit = findViewById(R.id.contactNameTv)
         contactPhotoView = findViewById(R.id.contactPhoto)
-        contactPhotoView.setOnClickListener { pickPhoto.launch("image/*") }
+        contactPhotoView.setOnClickListener { AppLock.allowExternal(); pickPhoto.launch("image/*") }
         contactPhotoView.setOnLongClickListener {
             if (this::publicKey.isInitialized) {
                 ContactAvatar.removePhoto(this, publicKey)

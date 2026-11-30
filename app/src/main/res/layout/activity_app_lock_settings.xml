@@ -44,7 +44,7 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="14dp"
             android:text="@string/lock_switch_hint"
-            android:textColor="#B3FFFFFF"
+            android:textColor="#8E8E93"
             android:textSize="13sp" />
 
         <com.google.android.material.switchmaterial.SwitchMaterial
@@ -65,12 +65,36 @@
             android:textSize="13sp"
             android:visibility="gone" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/lock_delay_title"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/lock_delay_hint"
+            android:textColor="#8E8E93"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/lockDelayButton"
+            style="@style/ButtonColorSkyBlue"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:textSize="16sp" />
+
         <Button
             android:id="@+id/changePinButton"
             style="@style/ButtonColorSkyBlue"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="22dp"
             android:text="@string/lock_change_pin"
             android:textSize="16sp" />
 

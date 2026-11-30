@@ -39,7 +39,7 @@
 
             <TextView
                 android:id="@+id/call_counter"
-                android:textColor="#CCFFFFFF"
+                android:textColor="#AEAEB2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="24sp" />
@@ -53,14 +53,14 @@
 
             <TextView
                 android:id="@+id/call_date"
-                android:textColor="#B3FFFFFF"
+                android:textColor="#8E8E93"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/call_address"
-                android:textColor="#80FFFFFF"
+                android:textColor="#636366"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"

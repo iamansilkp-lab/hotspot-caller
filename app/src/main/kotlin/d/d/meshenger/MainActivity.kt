@@ -134,10 +134,9 @@ class MainActivity : BaseActivity(), ServiceConnection {
         if (attr == R.attr.tabSelectedColor) {
             // glass highlight with rounded corners inside the tab pill
             val shape = android.graphics.drawable.GradientDrawable()
-            shape.cornerRadius = 22f * resources.displayMetrics.density
+            shape.cornerRadius = 20f * resources.displayMetrics.density
             shape.setColor(color)
-            shape.setStroke((1 * resources.displayMetrics.density).toInt(), 0x55FFFFFF)
-            return shape
+                        return shape
         }
         return color.toDrawable()
     }

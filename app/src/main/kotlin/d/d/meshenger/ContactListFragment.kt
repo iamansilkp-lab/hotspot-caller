@@ -175,6 +175,7 @@ class ContactListFragment() : Fragment() {
         modeWifi.setOnClickListener { CallMode.set(requireContext(), CallMode.WIFI) }
         modeBt.setOnClickListener { CallMode.set(requireContext(), CallMode.BLUETOOTH) }
         view.findViewById<Button>(R.id.btPairButton).setOnClickListener {
+            AppLock.allowExternal()
             startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
         }
         btAllowButton.setOnClickListener {
@@ -447,6 +448,7 @@ class ContactListFragment() : Fragment() {
             val intent = Intent(Intent.ACTION_SEND)
             intent.type = "text/plain"
             intent.putExtra(Intent.EXTRA_TEXT, Contact.toJSON(contact, false).toString())
+            AppLock.allowExternal()
             startActivity(intent)
         } catch (e: JSONException) {
             e.printStackTrace()

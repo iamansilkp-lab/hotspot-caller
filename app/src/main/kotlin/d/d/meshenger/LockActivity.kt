@@ -92,7 +92,8 @@ class LockActivity : BaseActivity() {
                 button.gravity = Gravity.CENTER
                 button.text = key
                 button.setTextColor(0xFFFFFFFF.toInt())
-                button.textSize = if (key == "⌫") 24f else 28f
+                button.textSize = if (key == "⌫") 24f else 32f
+                button.typeface = android.graphics.Typeface.create("sans-serif-light", android.graphics.Typeface.NORMAL)
                 if (key.isEmpty()) {
                     button.visibility = View.INVISIBLE
                 } else {

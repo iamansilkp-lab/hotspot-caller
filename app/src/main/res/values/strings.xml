@@ -262,4 +262,10 @@
     <string name="lock_biometric_unavailable">Add a fingerprint in Android settings to use this.</string>
     <string name="lock_now">Lock now</string>
     <string name="lock_pin_saved">PIN saved</string>
+    <string name="lock_delay_title">Lock the app after</string>
+    <string name="lock_delay_hint">How long the app stays unlocked after you leave it. Closing the app locks it right away.</string>
+    <string name="lock_delay_now">Immediately</string>
+    <string name="lock_delay_seconds">%1$d seconds</string>
+    <string name="lock_delay_minutes">%1$d minutes</string>
+    <string name="lock_delay_one_minute">1 minute</string>
 </resources>

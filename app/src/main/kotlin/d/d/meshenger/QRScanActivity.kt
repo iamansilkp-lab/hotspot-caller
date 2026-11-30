@@ -220,6 +220,7 @@ class QRScanActivity : BaseActivity(), BarcodeCallback, ServiceConnection {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
         intent.addCategory(Intent.CATEGORY_OPENABLE)
         intent.type = "image/*"
+        AppLock.allowExternal()
         importFileLauncher.launch(intent)
         barcodeView.pause()
     }
