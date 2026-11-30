@@ -10,9 +10,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="10dp"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/glass_card"
+        android:padding="14dp"
         android:layout_alignParentStart="true" >
 
         <LinearLayout
@@ -22,6 +23,7 @@
 
             <TextView
                 android:id="@+id/call_name"
+                android:textColor="#FFFFFF"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="26sp" />
@@ -37,6 +39,7 @@
 
             <TextView
                 android:id="@+id/call_counter"
+                android:textColor="#CCFFFFFF"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="24sp" />
@@ -50,12 +53,14 @@
 
             <TextView
                 android:id="@+id/call_date"
+                android:textColor="#B3FFFFFF"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/call_address"
+                android:textColor="#80FFFFFF"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"

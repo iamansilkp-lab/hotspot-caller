@@ -6,7 +6,7 @@ Hotspot Caller is for the moment you are out walking with a friend, mobile data 
 
 It is a fork of the open-source [Meshenger](https://github.com/meshenger-app/meshenger-android) by the Meshenger contributors, with automatic contact discovery for hotspots and a phone-style call screen.
 
-<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
+<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/details.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
 
 ## Download
 
@@ -19,6 +19,7 @@ On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unkn
 - **Live, full-duplex voice calls** like a normal phone call. Works with Bluetooth headsets.
 - **No internet, no accounts, no servers.** Calls go directly from phone to phone, encrypted.
 - **Works on a hotspot.** Phones on a hotspot get a new IP address every time. The app finds your contacts again automatically, so you scan each other's QR code only once.
+- **Glass-morphism design:** frosted translucent panels, soft light blobs and glowing borders on every screen, in a dark look.
 - **Phone-style call screen:** large contact picture, name, call timer, round mute / speaker / video buttons, red End button, and green Accept / red Decline for incoming calls.
 - **Incoming calls open over the lock screen** (full-screen call notification).
 - **Contact pictures:** choose a photo for each contact, or get a colored circle with their initial.
@@ -39,6 +40,7 @@ On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unkn
 |---|---|---|
 | Contact addresses | Fixed IP from the QR code | Found automatically on the local network (UDP discovery) |
 | Wi-Fi without internet | Android may send traffic to mobile data | App traffic is bound to that Wi-Fi |
+| Look | Plain Material | Glass-morphism, dark |
 | Call screen | Basic | Phone-style, with pictures and timer |
 | Incoming call on lock screen | Depends on overlay permission | Full-screen call notification |
 | Speed dial | No | Yes |

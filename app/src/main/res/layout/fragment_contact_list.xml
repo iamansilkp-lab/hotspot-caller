@@ -9,7 +9,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="5dp"
-        android:id="@+id/contactList"/>
+        android:id="@+id/contactList"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:listSelector="@android:color/transparent"
+        android:clipToPadding="false"
+        android:paddingBottom="96dp"/>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabPing"
@@ -19,8 +24,9 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Ping All Contacts"
         app:srcCompat="@drawable/ping"
-        app:backgroundTint="?android:colorPrimary"
-        app:backgroundTintMode="add"
+        app:backgroundTint="#45FFFFFF"
+        app:elevation="0dp"
+        app:tint="#FFFFFF"
         android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -31,8 +37,9 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Scan QR Code"
         app:srcCompat="@drawable/qr_glass"
-        app:backgroundTint="?android:colorPrimary"
-        app:backgroundTintMode="add"
+        app:backgroundTint="#45FFFFFF"
+        app:elevation="0dp"
+        app:tint="#FFFFFF"
         android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -43,8 +50,9 @@
         android:layout_margin="@dimen/fab_margin"
         android:contentDescription="Show QR Code"
         app:srcCompat="@drawable/qr_code"
-        app:backgroundTint="?android:colorPrimary"
-        app:backgroundTintMode="add"
+        app:backgroundTint="#45FFFFFF"
+        app:elevation="0dp"
+        app:tint="#FFFFFF"
         android:visibility="gone" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -53,8 +61,9 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/fab_margin"
-        app:backgroundTint="?android:colorPrimary"
-        app:backgroundTintMode="add"
+        app:backgroundTint="#45FFFFFF"
+        app:elevation="0dp"
+        app:tint="#FFFFFF"
         android:contentDescription="Contact Actions"
         app:srcCompat="@drawable/qr_glass" />
 

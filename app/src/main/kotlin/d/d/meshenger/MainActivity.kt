@@ -130,7 +130,16 @@ class MainActivity : BaseActivity(), ServiceConnection {
         val typedValue = TypedValue()
         val theme = this@MainActivity.getTheme()
         theme.resolveAttribute(attr, typedValue, true)
-        return typedValue.data.toDrawable()
+        val color = typedValue.data
+        if (attr == R.attr.tabSelectedColor) {
+            // glass highlight with rounded corners inside the tab pill
+            val shape = android.graphics.drawable.GradientDrawable()
+            shape.cornerRadius = 22f * resources.displayMetrics.density
+            shape.setColor(color)
+            shape.setStroke((1 * resources.displayMetrics.density).toInt(), 0x55FFFFFF)
+            return shape
+        }
+        return color.toDrawable()
     }
 
     override fun onServiceConnected(componentName: ComponentName, iBinder: IBinder) {

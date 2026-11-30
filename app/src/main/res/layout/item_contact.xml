@@ -1,39 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingVertical="8dp"
-    android:paddingHorizontal="12dp">
+    android:layout_height="wrap_content">
 
-    <ImageView
-        android:id="@+id/contact_avatar"
-        android:layout_width="52dp"
-        android:layout_height="52dp"
-        android:layout_alignParentStart="true"
-        android:layout_centerVertical="true"
-        android:contentDescription="@string/contact_name" />
-
-    <TextView
-        android:id="@+id/contact_name"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="52dp"
-        android:layout_toEndOf="@id/contact_avatar"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textSize="20sp"
-        android:fontFamily="@font/poppins_regular"
-        android:textColor="?android:textColorPrimary" />
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/glass_card"
+        android:paddingVertical="10dp"
+        android:paddingHorizontal="14dp">
 
-    <ImageView
-        android:id="@+id/contact_state"
-        android:contentDescription="@string/contact_state"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
-        android:layout_alignParentEnd="true"
-        android:layout_centerVertical="true"
-        android:layout_margin="8dp" />
+        <ImageView
+            android:id="@+id/contact_avatar"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/contact_name" />
 
+        <TextView
+            android:id="@+id/contact_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="44dp"
+            android:layout_toEndOf="@id/contact_avatar"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="20sp"
+            android:fontFamily="@font/poppins_regular"
+            android:textColor="#FFFFFF" />
+
+        <ImageView
+            android:id="@+id/contact_state"
+            android:contentDescription="@string/contact_state"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true" />
+
+    </RelativeLayout>
 </RelativeLayout>

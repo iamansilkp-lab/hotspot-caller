@@ -85,8 +85,10 @@
 
                 <ImageView
                     android:id="@+id/callAvatar"
-                    android:layout_width="128dp"
-                    android:layout_height="128dp"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:padding="6dp"
+                    android:background="@drawable/glass_ring"
                     android:layout_marginBottom="20dp"
                     android:contentDescription="Contact picture" />
 

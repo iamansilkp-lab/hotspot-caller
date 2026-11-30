@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="300" android:startColor="#0A0F2C" android:centerColor="#1A1446" android:endColor="#06283D" />
+        </shape>
+    </item>
+    <!-- soft colored light blobs that the glass panels blur/tint -->
+    <item android:gravity="top|end" android:width="440dp" android:height="440dp" android:top="-110dp" android:end="-150dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="220dp" android:startColor="#77A855F7" android:endColor="#00A855F7" />
+        </shape>
+    </item>
+    <item android:gravity="bottom|start" android:width="480dp" android:height="480dp" android:bottom="-150dp" android:start="-170dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="240dp" android:startColor="#662E7BFF" android:endColor="#002E7BFF" />
+        </shape>
+    </item>
+    <item android:gravity="center_vertical|end" android:width="320dp" android:height="320dp" android:end="-140dp">
+        <shape android:shape="oval">
+            <gradient android:type="radial" android:gradientRadius="160dp" android:startColor="#4400D4C8" android:endColor="#0000D4C8" />
+        </shape>
+    </item>
+</layer-list>

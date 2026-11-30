@@ -18,6 +18,9 @@ Everything else (QR pairing, encryption, WebRTC calls, Bluetooth headset routing
 - `SpeedDial.kt`: after scanning a QR code the app offers to put the contact on the home screen; long-press a contact > "Add to home screen" does the same, and the first contacts also appear when long-pressing the app icon. The shortcut opens the app and starts the call.
 - Name "Hotspot Caller" and a new icon (`src/hotspot/res`).
 
+## Glass-morphism design
+Dark, translucent look on every screen: `glass_bg.xml` (gradient with soft light blobs, used as the window background), `glass_card.xml`, `glass_pill.xml`, `glass_dialog.xml`, `glass_button.xml`, and theme styles in `values/themes.xml` and `values/styles.xml` (popup menus, dialogs, tabs). The app is dark-only now; the old Night Mode setting no longer changes colors.
+
 ## Build
 Needs JDK 17 and the Android SDK (platform 34, build tools 35).
 
