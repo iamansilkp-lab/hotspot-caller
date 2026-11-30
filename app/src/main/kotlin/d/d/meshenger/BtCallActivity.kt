@@ -33,6 +33,9 @@ import java.util.Locale
  * Call screen for Bluetooth calls (same look as the Wi-Fi call screen).
  */
 class BtCallActivity : BaseActivity(), BtCallSession.Listener {
+    override val requiresLock: Boolean
+        get() = false
+
     private var session: BtCallSession? = null
     private var audioManager: RTCAudioManager? = null
     private var audioRouted = false

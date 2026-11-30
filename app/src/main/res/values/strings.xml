@@ -241,4 +241,25 @@
     <string name="notification_mode_bluetooth">Bluetooth mode</string>
     <string name="offline_notification_text">Offline. Tap to go online and receive calls.</string>
     <string name="widget_preview_name">Friend</string>
+    <string name="menu_app_lock">App lock</string>
+    <string name="lock_title_enter">Enter PIN</string>
+    <string name="lock_title_new">Choose a 4-digit PIN</string>
+    <string name="lock_title_repeat">Repeat PIN</string>
+    <string name="lock_title_verify">Enter your PIN</string>
+    <string name="lock_wrong">Wrong PIN</string>
+    <string name="lock_mismatch">PINs do not match. Try again.</string>
+    <string name="lock_wait">Too many tries. Wait %1$d seconds.</string>
+    <string name="lock_use_fingerprint">Use fingerprint</string>
+    <string name="lock_cancel">Cancel</string>
+    <string name="lock_biometric_title">Unlock Hotspot Caller</string>
+    <string name="lock_biometric_subtitle">Use your fingerprint</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_settings_title">App lock</string>
+    <string name="lock_switch">Ask for PIN or fingerprint</string>
+    <string name="lock_switch_hint">Opening the app needs your PIN. Calls still ring normally.</string>
+    <string name="lock_change_pin">Change PIN</string>
+    <string name="lock_biometric_switch">Unlock with fingerprint</string>
+    <string name="lock_biometric_unavailable">Add a fingerprint in Android settings to use this.</string>
+    <string name="lock_now">Lock now</string>
+    <string name="lock_pin_saved">PIN saved</string>
 </resources>

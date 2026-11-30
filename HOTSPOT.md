@@ -28,6 +28,9 @@ Dark, translucent look on every screen: `glass_bg.xml` (gradient with soft light
 - `QuickWidgetProvider.kt`, `ControlReceiver.kt`, `MainService.kt`: home screen widget, notification actions, and the offline notification.
 - Home screen: mode buttons in `ContactListFragment.kt`.
 
+## App lock
+`AppLock.kt` (PIN hash, settings, relock after 15 seconds away), `LockActivity.kt` (glass PIN pad, fingerprint via AndroidX Biometric), `AppLockSettingsActivity.kt` (menu > App lock), and `BaseActivity.kt` (asks for the PIN when a screen with contacts or settings opens; call screens are exempt so calls always ring). The PIN is stored as a salted SHA-256 hash; five wrong tries wait 30 seconds.
+
 ## Build
 Needs JDK 17 and the Android SDK (platform 34, build tools 35).
 

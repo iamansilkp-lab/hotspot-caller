@@ -6,7 +6,7 @@ Hotspot Caller is for the moment you are out walking with a friend, mobile data 
 
 It is a fork of the open-source [Meshenger](https://github.com/meshenger-app/meshenger-android) by the Meshenger contributors, with automatic contact discovery for hotspots and a phone-style call screen.
 
-<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/bluetooth-mode.png" width="220"> <img src="docs/hotspot-screenshots/widget.png" width="220"> <img src="docs/hotspot-screenshots/details.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
+<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/bluetooth-mode.png" width="220"> <img src="docs/hotspot-screenshots/widget.png" width="220"> <img src="docs/hotspot-screenshots/pin-lock.png" width="220"> <img src="docs/hotspot-screenshots/details.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
 
 ## Download
 
@@ -20,6 +20,7 @@ On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unkn
   - **Wi-Fi / Hotspot:** one phone's hotspot or a shared Wi-Fi (no internet needed).
   - **Bluetooth:** phone to phone over Bluetooth, no Wi-Fi at all. Pair the two phones in Android's Bluetooth settings once, then tap the other phone to call. *New and experimental: see Limitations.*
 - **Home screen widget:** pick the mode, go online or offline, and call a contact (or a paired phone) with one tap.
+- **App lock:** protect the app with a 4-digit PIN and, if your phone has one, your fingerprint. Menu > App lock. Calls still ring normally while the app is locked.
 - **Notification controls:** switch mode or go offline/online straight from the notification shade.
 - **Live, full-duplex voice calls** like a normal phone call. Works with Bluetooth headsets.
 - **No internet, no accounts, no servers.** Calls go directly from phone to phone, encrypted.
@@ -64,6 +65,7 @@ How the discovery works, in short: each phone sends a small UDP announcement (po
 
 - No accounts, no analytics, no advertising, no servers.
 - Voice and video go directly between the two phones and are encrypted.
+- The app lock PIN is stored only as a salted hash on your phone. The app also hides its content in the recent apps list while the lock is on.
 - Contact pictures stay on your phone. They are not sent to anyone.
 - The app needs the microphone for calls, the camera for QR codes and video, notifications for incoming calls, and Bluetooth for headsets.
 

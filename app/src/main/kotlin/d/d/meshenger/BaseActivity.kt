@@ -9,7 +9,9 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
+import android.content.Intent
 import android.os.Bundle
+import android.view.WindowManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 
@@ -69,9 +71,38 @@ open class BaseActivity : AppCompatActivity() {
         }
 
         super.onCreate(savedInstanceState)
+
+        // hide the content in the recent apps list while the app lock is on
+        if (requiresLock && AppLock.isEnabled(this)) {
+            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
+    // Screens that show contacts and settings ask for the PIN. Call screens do not.
+    protected open val requiresLock: Boolean
+        get() = true
+
+    override fun onStart() {
+        super.onStart()
+        startedCount++
+        if (requiresLock && !AppLock.lockShowing && AppLock.needsUnlock(this)) {
+            AppLock.lockShowing = true
+            startActivity(Intent(this, LockActivity::class.java))
+        }
+    }
+
+    override fun onStop() {
+        super.onStop()
+        startedCount--
+        if (startedCount <= 0) {
+            startedCount = 0
+            AppLock.onAppBackgrounded()
+        }
     }
 
     companion object {
+        private var startedCount = 0
+
         private var defaultNightMode = AppCompatDelegate.getDefaultNightMode()
         private var defaultThemeName = R.style.AppTheme_SkyBlue
 

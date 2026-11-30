@@ -24,6 +24,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <!-- For audio over Bluetooth (BLUETOOTH only for SDK <= 30) -->
@@ -87,6 +88,16 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true"
             android:screenOrientation="fullUser" />
+
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTop" />
+
+        <activity
+            android:name=".AppLockSettingsActivity"
+            android:parentActivityName=".MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".BtCallActivity"

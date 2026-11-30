@@ -241,6 +241,9 @@ class MainActivity : BaseActivity(), ServiceConnection {
             R.string.menu_settings -> {
                 startActivity(Intent(applicationContext, SettingsActivity::class.java))
             }
+            R.string.menu_app_lock -> {
+                startActivity(Intent(applicationContext, AppLockSettingsActivity::class.java))
+            }
             R.string.menu_backup -> {
                 startActivity(Intent(applicationContext, BackupActivity::class.java))
             }
@@ -319,7 +322,7 @@ class MainActivity : BaseActivity(), ServiceConnection {
             mutableListOf(R.string.menu_settings)
         } else {
             mutableListOf(
-                R.string.menu_settings, R.string.menu_backup,
+                R.string.menu_settings, R.string.menu_app_lock, R.string.menu_backup,
                 R.string.menu_about, R.string.menu_shutdown)
         }
 

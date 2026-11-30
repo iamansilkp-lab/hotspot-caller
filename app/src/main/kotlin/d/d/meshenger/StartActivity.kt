@@ -32,6 +32,9 @@ import java.util.UUID
  * start background service before starting the MainActivity.
  */
 class StartActivity : BaseActivity() {
+    override val requiresLock: Boolean
+        get() = false
+
     private var dialog : Dialog? = null
     private var startState = 0
     private var isStartOnBootup = false

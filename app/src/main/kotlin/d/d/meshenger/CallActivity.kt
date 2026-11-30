@@ -28,6 +28,9 @@ import java.net.InetSocketAddress
 import java.util.*
 
 class CallActivity : BaseActivity(), RTCCall.CallContext {
+    override val requiresLock: Boolean
+        get() = false
+
     private var binder: MainService.MainBinder? = null
     private lateinit var connection: ServiceConnection
     private lateinit var currentCall: RTCCall
