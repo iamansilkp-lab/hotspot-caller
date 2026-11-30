@@ -145,6 +145,9 @@ class StartActivity : BaseActivity() {
                     if (settings.skipStartupPermissionCheck || !permissionsToAsk) {
                         // start main activity immediately
                         startActivity(Intent(this, MainActivity::class.java))
+                        if (intent.action == SpeedDial.ACTION) {
+                            intent.getStringExtra(SpeedDial.EXTRA_KEY)?.let { SpeedDial.dial(this, it) }
+                        }
                     } else {
                         // ask for permissions first
                         startActivity(Intent(this, AskForMissingPermissionsActivity::class.java))

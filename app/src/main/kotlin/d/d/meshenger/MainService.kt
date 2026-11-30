@@ -39,10 +39,44 @@ class MainService : Service(), Runnable {
     @Volatile
     private var isServerSocketRunning = true
 
+    // find contacts on hotspot/Wi-Fi networks even when their IP address changed
+    private var discovery: Discovery? = null
+    private var networkBinder: LocalNetworkBinder? = null
+    private val lastDiscoveryPing = HashMap<String, Long>()
+
     override fun onCreate() {
         super.onCreate()
         // handle incoming connections
         Thread(this).start()
+
+        networkBinder = LocalNetworkBinder(applicationContext).also { it.start() }
+        discovery = Discovery(applicationContext) { contact, changed -> onContactDiscovered(contact, changed) }
+            .also { it.start() }
+    }
+
+    /*
+    * Called when a contact announced itself on the local network.
+    * Check right away if we can reach it, so it shows up as online without waiting.
+    */
+    private fun onContactDiscovered(contact: Contact, changed: Boolean) {
+        if (!changed && contact.state == Contact.State.CONTACT_ONLINE) {
+            return
+        }
+
+        if (contact.state == Contact.State.PENDING) {
+            return
+        }
+
+        val key = Utils.byteArrayToHexString(contact.publicKey)
+        val now = android.os.SystemClock.elapsedRealtime()
+        synchronized(lastDiscoveryPing) {
+            if (now - (lastDiscoveryPing[key] ?: 0L) < 5000L) {
+                return
+            }
+            lastDiscoveryPing[key] = now
+        }
+
+        binder.pingContacts(listOf(contact))
     }
 
     private fun createNotification(text: String, showSinceWhen: Boolean): Notification {
@@ -86,6 +120,8 @@ class MainService : Service(), Runnable {
     override fun onDestroy() {
         Log.d(this, "onDestroy()")
         isServerSocketRunning = false
+        discovery?.stop()
+        networkBinder?.stop()
 
         // say goodbye
         if (Database.isDatabaseLoaded() && serverSocket != null && serverSocket!!.isBound && !serverSocket!!.isClosed) {

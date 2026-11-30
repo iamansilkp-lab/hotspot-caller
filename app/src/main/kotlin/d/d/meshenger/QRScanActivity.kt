@@ -100,7 +100,9 @@ class QRScanActivity : BaseActivity(), BarcodeCallback, ServiceConnection {
         } else {
             // no conflict
             binder!!.addContact(newContact)
-            finish()
+            SpeedDial.refresh(this)
+            barcodeView.pause()
+            SpeedDial.offer(this, newContact) { finish() }
         }
     }
 

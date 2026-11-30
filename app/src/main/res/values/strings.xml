@@ -192,4 +192,27 @@
     <string name="warning_no_addresses_found">Configured addresses not found. Did the network change?</string>
     <string name="wrong_password">Wrong password</string>
     <string name="contact_state">Contact state</string>
+
+    <!-- Hotspot Caller -->
+    <string name="call_incoming">Incoming call</string>
+    <string name="incoming_call_channel">Incoming calls</string>
+    <string name="label_mute">mute</string>
+    <string name="label_speaker">speaker</string>
+    <string name="label_video">video</string>
+    <string name="label_flip">flip</string>
+    <string name="label_end">End</string>
+    <string name="label_decline">Decline</string>
+    <string name="label_accept">Accept</string>
+    <string name="speed_dial_call">Call %1$s</string>
+    <string name="speed_dial_not_supported">Your launcher does not support home screen shortcuts.</string>
+    <string name="speed_dial_offer_title">Add speed dial?</string>
+    <string name="speed_dial_offer_message">Put %1$s on your home screen to call with one tap.</string>
+    <string name="speed_dial_offer_yes">Add</string>
+    <string name="speed_dial_offer_no">Not now</string>
+    <string name="speed_dial_removed">Contact removed</string>
+    <string name="speed_dial_contact_missing">This contact no longer exists.</string>
+    <string name="contact_menu_speed_dial">Add to home screen</string>
+    <string name="contact_photo_hint">Tap to change picture, long press to remove</string>
+    <string name="contact_photo_removed">Picture removed</string>
+    <string name="contact_photo_failed">Could not use that picture</string>
 </resources>

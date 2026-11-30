@@ -29,6 +29,10 @@ internal class ContactListAdapter(
         val contact = contacts[position]
 
         itemView.findViewById<TextView>(R.id.contact_name).text = contact.name
+        val density = context.resources.displayMetrics.density
+        itemView.findViewById<ImageView>(R.id.contact_avatar).setImageBitmap(
+            ContactAvatar.bitmap(context, contact.publicKey, contact.name, (52 * density).toInt())
+        )
         itemView.findViewById<ImageView>(R.id.contact_state).setOnClickListener {
             val state = when (contact.state) {
                 Contact.State.CONTACT_ONLINE -> R.string.state_contact_online

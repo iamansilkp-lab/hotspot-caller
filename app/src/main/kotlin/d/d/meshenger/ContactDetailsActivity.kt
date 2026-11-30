@@ -34,6 +34,30 @@ class ContactDetailsActivity : BaseActivity(), ServiceConnection {
     private lateinit var addressListViewAdapter: AddressListAdapter
 
     private var binder: MainBinder? = null
+    private lateinit var contactPhotoView: ImageView
+
+    private val pickPhoto = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null && this::publicKey.isInitialized) {
+            if (ContactAvatar.savePhoto(this, publicKey, uri)) {
+                refreshPhoto()
+            } else {
+                Toast.makeText(this, R.string.contact_photo_failed, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun refreshPhoto() {
+        if (!this::publicKey.isInitialized) {
+            return
+        }
+        val name = Database.getContacts().getContactByPublicKey(publicKey)?.name ?: contactNameEdit.text.toString()
+        val size = (96 * resources.displayMetrics.density).toInt()
+        contactPhotoView.setImageBitmap(ContactAvatar.bitmap(this, publicKey, name, size))
+        SpeedDial.refresh(this)
+        MainService.refreshContacts(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,6 +82,16 @@ class ContactDetailsActivity : BaseActivity(), ServiceConnection {
         addressEditText = findViewById(R.id.AddressEditText)
 
         contactNameEdit = findViewById(R.id.contactNameTv)
+        contactPhotoView = findViewById(R.id.contactPhoto)
+        contactPhotoView.setOnClickListener { pickPhoto.launch("image/*") }
+        contactPhotoView.setOnLongClickListener {
+            if (this::publicKey.isInitialized) {
+                ContactAvatar.removePhoto(this, publicKey)
+                refreshPhoto()
+                Toast.makeText(this, R.string.contact_photo_removed, Toast.LENGTH_SHORT).show()
+            }
+            true
+        }
         contactPublicKeyEdit = findViewById(R.id.contactPublicKeyTv)
         contactBlockedSwitch = findViewById(R.id.contactBlockedSwitch)
 
@@ -90,6 +124,7 @@ class ContactDetailsActivity : BaseActivity(), ServiceConnection {
         publicKey = newContact.publicKey
 
         contactNameEdit.text = newContact.name
+        refreshPhoto()
         findViewById<View>(R.id.contactNameLayout).setOnClickListener { showChangeNameDialog() }
 
         contactPublicKeyEdit.text = Utils.byteArrayToHexString(newContact.publicKey)

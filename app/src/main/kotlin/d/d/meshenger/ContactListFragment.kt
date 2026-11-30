@@ -61,7 +61,7 @@ class ContactListFragment() : Fragment() {
             val titles = intArrayOf(
                 R.string.contact_menu_details, R.string.contact_menu_delete,
                 R.string.contact_menu_ping, R.string.contact_menu_share,
-                R.string.contact_menu_qrcode, R.string.contact_menu_details)
+                R.string.contact_menu_qrcode, R.string.contact_menu_speed_dial)
 
             for (titleRes in titles) {
                 menu.menu.add(0, titleRes,0, titleRes)
@@ -77,6 +77,7 @@ class ContactListFragment() : Fragment() {
                     }
                     R.string.contact_menu_delete -> showDeleteDialog(publicKey, contact.name)
                     R.string.contact_menu_ping -> pingContact(contact)
+                    R.string.contact_menu_speed_dial -> SpeedDial.pin(requireContext(), contact)
                     R.string.contact_menu_share -> shareContact(contact)
                     R.string.contact_menu_qrcode -> {
                         val intent = Intent(activity, QRShowActivity::class.java)
@@ -273,6 +274,10 @@ class ContactListFragment() : Fragment() {
         builder.setMessage(name)
         builder.setCancelable(false) // prevent key shortcut to cancel dialog
         builder.setPositiveButton(R.string.button_yes) { dialog: DialogInterface, _: Int ->
+                Database.getContacts().getContactByPublicKey(publicKey)?.let {
+                    SpeedDial.remove(requireContext(), it)
+                    ContactAvatar.removePhoto(requireContext(), it.publicKey)
+                }
                 binder.deleteContact(publicKey)
                 dialog.cancel()
             }
@@ -293,6 +298,7 @@ class ContactListFragment() : Fragment() {
 
         activity.runOnUiThread {
             contactListView.adapter = ContactListAdapter(activity, R.layout.item_contact, contacts)
+            SpeedDial.refresh(activity.applicationContext)
         }
     }
 

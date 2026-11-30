@@ -14,12 +14,14 @@
 
     <!-- Common permission for voice/video calls -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 
     <!-- For audio over Bluetooth (BLUETOOTH only for SDK <= 30) -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
@@ -78,6 +80,8 @@
             android:name=".CallActivity"
             android:parentActivityName=".MainActivity"
             android:configChanges="orientation|smallestScreenSize|screenSize|screenLayout"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
             android:screenOrientation="fullUser" />
 
         <activity

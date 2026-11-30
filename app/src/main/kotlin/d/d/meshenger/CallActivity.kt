@@ -55,6 +55,39 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
     private lateinit var callStats: TextView
     private lateinit var callAddress: TextView
     private lateinit var callName: TextView
+    private lateinit var callAvatar: ImageView
+    private lateinit var declineLabel: TextView
+
+    // call duration shown in the status line while connected
+    private val timerHandler = Handler(Looper.getMainLooper())
+    private var connectedAtMs = 0L
+    private val timerRunnable = object : Runnable {
+        override fun run() {
+            val seconds = (SystemClock.elapsedRealtime() - connectedAtMs) / 1000
+            callStatus.text = if (seconds >= 3600) {
+                String.format(Locale.US, "%d:%02d:%02d", seconds / 3600, (seconds / 60) % 60, seconds % 60)
+            } else {
+                String.format(Locale.US, "%02d:%02d", seconds / 60, seconds % 60)
+            }
+            timerHandler.postDelayed(this, 1000)
+        }
+    }
+
+    private fun startTimer() {
+        if (connectedAtMs == 0L) {
+            connectedAtMs = SystemClock.elapsedRealtime()
+            timerHandler.post(timerRunnable)
+        }
+    }
+
+    private fun stopTimer() {
+        timerHandler.removeCallbacks(timerRunnable)
+    }
+
+    private fun updateAvatarVisibility() {
+        val videoShown = fullscreenRenderer.visibility == View.VISIBLE
+        callAvatar.visibility = if (videoShown || uiMode % 3 == 2) View.GONE else View.VISIBLE
+    }
 
     // control buttons
     private lateinit var acceptButton: ImageButton
@@ -102,6 +135,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
             val isIncoming = (intent.action == "ACTION_INCOMING_CALL")
 
             val handleError = { messageId: Int ->
+                stopTimer()
                 callStatus.text = getString(messageId)
                 callEventType = if (isIncoming) {
                     Event.Type.INCOMING_ERROR
@@ -112,6 +146,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
             }
 
             val handleExit = { messageId: Int ->
+                stopTimer()
                 callStatus.text = getString(messageId)
                 callEventType = if (callWasStarted) {
                     if (isIncoming) {
@@ -159,8 +194,11 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
                     acceptButton.visibility = View.GONE
                     declineButton.visibility = View.VISIBLE
                     callStatus.text = getString(R.string.call_connected)
+                    declineLabel.setText(R.string.label_end)
+                    startTimer()
                     updateCameraButtons()
                     callWasStarted = true
+                    updateMicrophoneIcon()
                     setContactState(Contact.State.CONTACT_ONLINE)
                 }
                 CallState.DISMISSED -> {
@@ -253,6 +291,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
             toggleFrontCameraButton.visibility = View.GONE
             toggleCameraButton.setImageResource(R.drawable.ic_camera_on)
         }
+        toggleCameraButton.isSelected = cameraEnabled
     }
 
     private fun updateControlDisplay() {
@@ -299,6 +338,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
                 callStatus.visibility = View.GONE
             }
         }
+        updateAvatarVisibility()
     }
 
     private fun setPipButtonEnabled(enable: Boolean) {
@@ -326,6 +366,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         } else {
             fullscreenRenderer.visibility = View.INVISIBLE
         }
+        updateAvatarVisibility()
     }
 
     private fun updateMicrophoneIcon() {
@@ -338,6 +379,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         } else {
             toggleMicButton.setImageResource(R.drawable.ic_mic_off)
         }
+        toggleMicButton.isSelected = !enabled && callWasStarted
 
         // set background
         val settings = Database.getSettings()
@@ -450,6 +492,8 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         speakerphoneButton = findViewById(R.id.speakerphoneButton)
         changePipButton = findViewById(R.id.change_pip_window)
         changeUiButton = findViewById(R.id.change_ui)
+        callAvatar = findViewById(R.id.callAvatar)
+        declineLabel = findViewById(R.id.declineLabel)
 
         acceptButton.contentDescription = "Accept call"
         declineButton.contentDescription = "Decline call"
@@ -488,6 +532,10 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         toggleMicButton.visibility = View.GONE
         toggleCameraButton.visibility = View.GONE
         toggleFrontCameraButton.visibility = View.GONE
+        speakerphoneButton.visibility = View.GONE // shown once the call is set up
+
+        // the call notification (lock screen) is no longer needed
+        IncomingCallNotifier.cancel(this)
 
         initRinging()
 
@@ -496,6 +544,9 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         } else {
             callName.text = contact.name
         }
+        callAvatar.setImageBitmap(
+            ContactAvatar.bitmap(this, contact.publicKey, contact.name, (128 * resources.displayMetrics.density).toInt())
+        )
 
         Log.d(this, "intent: ${intent.action}, state: ${this.lifecycle.currentState}")
 
@@ -576,7 +627,19 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
             }
         }
 
-        bindService(Intent(this, MainService::class.java), connection, 0)
+        bindMainService(0)
+    }
+
+    // The service may still be starting (speed dial from the home screen), so retry for a few seconds.
+    private fun bindMainService(attempt: Int) {
+        val ok = bindService(Intent(this, MainService::class.java), connection, 0)
+        if (!ok && attempt < 20) {
+            Handler(Looper.getMainLooper()).postDelayed({
+                if (!isFinishing && !isDestroyed) {
+                    bindMainService(attempt + 1)
+                }
+            }, 250)
+        }
     }
 
     private fun initIncomingCall() {
@@ -608,6 +671,9 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
                 updateVideoDisplay()
 
                 continueCallSetup()
+
+                callStatus.text = getString(R.string.call_incoming)
+                declineLabel.setText(R.string.label_decline)
 
                 if (Database.getSettings().autoAcceptCalls) {
                     acceptButton.performClick()
@@ -645,6 +711,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
 
             acceptButton.visibility = View.GONE
             declineButton.visibility = View.VISIBLE
+            declineLabel.setText(R.string.label_end)
 
             currentCall.initVideo()
             currentCall.initIncoming()
@@ -806,6 +873,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         toggleMicButton.visibility = View.VISIBLE
         toggleCameraButton.visibility = View.VISIBLE
         toggleFrontCameraButton.visibility = View.GONE
+        speakerphoneButton.visibility = View.VISIBLE
     }
 
     private fun setProximitySensorEnabled(enabled: Boolean) {
@@ -914,6 +982,7 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
 
         Log.d(this, "updateSpeakerphoneIcon() mode=$mode, device=$device")
         speakerphoneButton.setImageResource(icon)
+        speakerphoneButton.isSelected = (mode == RTCAudioManager.SpeakerphoneMode.ON)
     }
 
     private fun changeSpeakerphoneMode() {
@@ -1000,6 +1069,8 @@ class CallActivity : BaseActivity(), RTCCall.CallContext {
         try {
             proximitySensor.stop()
 
+            stopTimer()
+            IncomingCallNotifier.cancel(this)
             stopRinging()
 
             if (this::currentCall.isInitialized) {

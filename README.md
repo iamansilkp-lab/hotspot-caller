@@ -1,51 +1,89 @@
-# Meshenger
+# Hotspot Caller
 
-Direct voice- and video phone calls. No need for accounts or access to the Internet. Just scan each others QR-Code that will contain the contacts IP address. This works at home or company networks but also in many off-the-grid networks such as community mesh networks.
+**Free phone calls between two phones with no internet and no SIM: over one phone's hotspot or a shared Wi-Fi, with your Bluetooth headset.**
 
-Features:
+Hotspot Caller is for the moment you are out walking with a friend, mobile data is gone, and you still want to talk hands-free like on a normal phone call, not push-to-talk like a walkie-talkie. Turn on the hotspot on one phone, join it with the other, and call.
 
-- voice and video calls
-- encrypted communication
-- no accounts, no registration, no servers
-- add custom addresses to reach contacts
+It is a fork of the open-source [Meshenger](https://github.com/meshenger-app/meshenger-android) by the Meshenger contributors, with automatic contact discovery for hotspots and a phone-style call screen.
 
-
-Limitations:
-
-- no calls through firewalls / NAT borders
-- IP address change requires manual contact update
+<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
 
 ## Download
 
-[<img src="docs/fdroid.png" alt="Get it on F-Droid" height="75">](https://f-droid.org/packages/d.d.meshenger/)
-[<img src="docs/obtainium.png" alt="Get it on Obtainium" height="75">](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22d.d.meshenger%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fmeshenger-app%2Fmeshenger-android%22%2C%22author%22%3A%22meshenger-app%22%2C%22name%22%3A%22Meshenger%22%2C%22preferredApkIndex%22%3A0%2C%22additionalSettings%22%3A%22%7B%5C%22includePrereleases%5C%22%3Afalse%2C%5C%22fallbackToOlderReleases%5C%22%3Atrue%2C%5C%22filterReleaseTitlesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22filterReleaseNotesByRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22verifyLatestTag%5C%22%3Afalse%2C%5C%22sortMethodChoice%5C%22%3A%5C%22date%5C%22%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Afalse%2C%5C%22releaseTitleAsVersion%5C%22%3Afalse%2C%5C%22trackOnly%5C%22%3Afalse%2C%5C%22versionExtractionRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22matchGroupToUse%5C%22%3A%5C%22%5C%22%2C%5C%22versionDetection%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Afalse%2C%5C%22useVersionCodeAsOSVersion%5C%22%3Afalse%2C%5C%22apkFilterRegEx%5C%22%3A%5C%22%5C%22%2C%5C%22invertAPKFilter%5C%22%3Afalse%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22appName%5C%22%3A%5C%22%5C%22%2C%5C%22appAuthor%5C%22%3A%5C%22%5C%22%2C%5C%22shizukuPretendToBeGooglePlay%5C%22%3Afalse%2C%5C%22allowInsecure%5C%22%3Afalse%2C%5C%22exemptFromBackgroundUpdates%5C%22%3Afalse%2C%5C%22skipUpdateNotifications%5C%22%3Afalse%2C%5C%22about%5C%22%3A%5C%22%5C%22%2C%5C%22refreshBeforeDownload%5C%22%3Afalse%7D%22%2C%22overrideSource%22%3Anull%7D)
-[<img src="docs/apk.png" alt="Get it on GitHub" height="75">](https://github.com/meshenger-app/meshenger-android/releases)
-[<img src="docs/gplay.png" alt="Get it on Google Play" height="75">](https://play.google.com/store/apps/details?id=app.meshenger)
+**[Download the latest APK from Releases](https://github.com/iamansilkp-lab/hotspot-caller/releases/latest)**
 
-## Screenshots
+On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unknown apps" for your browser when Android asks. The app installs next to the original Meshenger (it has its own app id `d.d.meshenger.hotspot`).
 
-<img src="graphical-assets/phone-screenshots/01_logo_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/02_contacts_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/03_ringing.png" width="170"> <img src="graphical-assets/phone-screenshots/04_call_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/05_qrcode_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/06_settings_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/07_address_management_4.4.5.png" width="170"> <img src="graphical-assets/phone-screenshots/08_history_4.4.5.png" width="170">
+## Features
 
-## Translations
+- **Live, full-duplex voice calls** like a normal phone call. Works with Bluetooth headsets.
+- **No internet, no accounts, no servers.** Calls go directly from phone to phone, encrypted.
+- **Works on a hotspot.** Phones on a hotspot get a new IP address every time. The app finds your contacts again automatically, so you scan each other's QR code only once.
+- **Phone-style call screen:** large contact picture, name, call timer, round mute / speaker / video buttons, red End button, and green Accept / red Decline for incoming calls.
+- **Incoming calls open over the lock screen** (full-screen call notification).
+- **Contact pictures:** choose a photo for each contact, or get a colored circle with their initial.
+- **Speed dial:** put a contact on your home screen and call with one tap. The app offers this right after you scan a QR code. You can also long-press a contact, or long-press the app icon.
+- Video calls and everything else Meshenger offers.
 
-Visit [weblate.org](https://hosted.weblate.org/engage/meshenger/) to contribute translations. An alternative is to directly translate the values in [strings.xml](https://github.com/meshenger-app/meshenger-android/blob/master/app/src/main/res/values/strings.xml) and then to create a pull request or send it via Email.
+## How to use
 
-## Documentation
+1. Install the app on both phones.
+2. On each phone, open the app, then show your QR code (round button) on one phone and scan it with the other. Do this in both directions, so each phone has the other as a contact.
+3. Turn on the **hotspot** on one phone and connect the other phone to it. Mobile data can stay off. If Android asks whether to stay connected to a network with no internet, choose **yes**.
+4. Open the app on both phones. After a few seconds your friend's dot turns green. Tap them to call.
+5. Allow the microphone, notifications and Bluetooth ("Nearby devices") permissions when asked.
 
-Meshenger connects to IP addresses in a true P2P fashion. Contacts are encoded in a text blob that can be exchanged via QR-Code, picture or copy&paste. They contain a name, a public key and a list of IP addresses or domain names. Also IPv6 link local addresses are supported, which would not even need a DHCP server. The exchanged public key is used to authenticate/encrypt signaling data to establish a [WebRTC](https://webrtc.org/) session that can transmit voice and video.
+## What is different from Meshenger
 
-Details can be found in the [Documentation](docs/documentation.md) or in the [FAQ](docs/faq.md).
+| | Meshenger | Hotspot Caller |
+|---|---|---|
+| Contact addresses | Fixed IP from the QR code | Found automatically on the local network (UDP discovery) |
+| Wi-Fi without internet | Android may send traffic to mobile data | App traffic is bound to that Wi-Fi |
+| Call screen | Basic | Phone-style, with pictures and timer |
+| Incoming call on lock screen | Depends on overlay permission | Full-screen call notification |
+| Speed dial | No | Yes |
 
-## License
+How the discovery works, in short: each phone sends a small UDP announcement (port 10003) with a short non-secret fingerprint of its public key to the local network. When a phone hears a contact's fingerprint, it remembers the sender's current IP address and pings it. Calls are still authenticated by the existing public-key handshake, so a forged announcement can at worst make the app try a wrong address. See [HOTSPOT.md](HOTSPOT.md) for the technical details.
 
-GNU GENERAL PUBLIC LICENSE 3.0 or later, see [license text](LICENSE) or on [spdx.org](https://spdx.org/licenses/GPL-3.0-or-later.html).
+## Privacy
 
-## Similar Projects
+- No accounts, no analytics, no advertising, no servers.
+- Voice and video go directly between the two phones and are encrypted.
+- Contact pictures stay on your phone. They are not sent to anyone.
+- The app needs the microphone for calls, the camera for QR codes and video, notifications for incoming calls, and Bluetooth for headsets.
 
-This list only contains Open Source projects.
+## Limitations
 
-* [linphone](https://linphone.org/) - VoIP, SIP, Video telephone app.
-* [Jami](https://jami.net/) - Multiplatform Chat and Video messenger, uses a DHT.
-* [Briar](https://briarproject.org/) - Censorship-resistant P2P messaging. Connect via Bluetooth, Wi-Fi or Tor. Privacy orientated.
-* [Qaul](https://qaul.net/) - Internet independent wireless mesh text messenger. Uses BLE, Wifi & Internet-overlay.
-* [pion offline](https://github.com/pion/offline-browser-communication) - Offline WebRTC demo.
+- Both phones need the same app. The original Meshenger does not announce itself, so it cannot be discovered automatically.
+- Phones must be on the same local network (the same hotspot or Wi-Fi). It does not call through the internet or across firewalls and NAT.
+- Contacts from the original Meshenger do not carry over. Pair again by QR code.
+- Contact pictures are not part of the backup file.
+- Some phones stop apps in the background to save battery. If calls do not arrive, turn off battery optimization for the app.
+- This is a debug-signed build, not yet on the Play Store.
+
+## Build from source
+
+You need JDK 17 and the Android SDK (platform 34, build tools 35).
+
+```
+./gradlew assembleHotspotDebug
+# app/build/outputs/apk/hotspot/debug/app-hotspot-debug.apk
+```
+
+## Credits and license
+
+Hotspot Caller is based on **[Meshenger](https://github.com/meshenger-app/meshenger-android)** by the Meshenger contributors, which is released under the GNU General Public License v3.0 or later. The original README is kept in [docs/UPSTREAM_README.md](docs/UPSTREAM_README.md). Meshenger and its logo are not used as the name or icon of this app.
+
+This project is released under the same license: **GPL-3.0-or-later**. See [LICENSE](LICENSE). You may use, modify and share it under those terms, and you must keep the source available when you distribute a version of it.
+
+WebRTC is used for the audio and video transport, and libsodium for the encryption.
+
+## Contributing
+
+Bug reports and pull requests are welcome. When you report a problem with a call, please say which of these happens:
+
+- the contact never turns green,
+- the contact turns green but the call does not connect,
+- the call connects but there is no sound.
+
+Each of these points to a different cause.

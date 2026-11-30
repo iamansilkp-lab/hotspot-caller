@@ -48,6 +48,12 @@ android {
             dimension 'store'
             applicationId 'd.d.meshenger'
         }
+        // Fork with automatic contact discovery on hotspot / local Wi-Fi.
+        // Own application id, so it installs next to the original Meshenger.
+        hotspot {
+            dimension 'store'
+            applicationId 'd.d.meshenger.hotspot'
+        }
     }
 
     namespace 'd.d.meshenger'

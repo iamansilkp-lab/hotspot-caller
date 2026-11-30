@@ -692,6 +692,8 @@ abstract class RTCPeerConnection(
                             intent.putExtra("EXTRA_CONTACT", contact)
                             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                             service.startActivity(intent)
+                            // full-screen call notification: shows the call screen over the lock screen
+                            d.d.meshenger.IncomingCallNotifier.show(service, contact)
                         }
                     } catch (e: Exception) {
                         incomingRTCCall?.cleanup()
