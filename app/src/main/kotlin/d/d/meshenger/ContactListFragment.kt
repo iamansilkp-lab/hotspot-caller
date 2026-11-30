@@ -5,6 +5,14 @@
 
 package d.d.meshenger
 
+import android.Manifest
+import android.bluetooth.BluetoothDevice
+import android.provider.Settings
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.activity.result.contract.ActivityResultContracts
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.DialogInterface
@@ -36,6 +44,47 @@ class ContactListFragment() : Fragment() {
     private lateinit var fabPingAll: FloatingActionButton
     private lateinit var fab: FloatingActionButton
     private var fabExpanded = false
+
+    // Wi-Fi / Bluetooth mode
+    private lateinit var modeWifi: TextView
+    private lateinit var modeBt: TextView
+    private lateinit var btPanel: View
+    private lateinit var btStatusText: TextView
+    private lateinit var btAllowButton: Button
+    private var btMode = false
+
+    private val requestBtPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) {
+            context?.let { BtCalls.startServer(it) }
+            refreshBtList()
+        }
+    }
+
+    private val btClickListener = AdapterView.OnItemClickListener { adapterView, _, i, _ ->
+        val device = adapterView.adapter.getItem(i) as BluetoothDevice
+        val intent = Intent(requireActivity(), BtCallActivity::class.java)
+        intent.action = BtCalls.ACTION_OUTGOING
+        intent.putExtra(BtCalls.EXTRA_ADDRESS, device.address)
+        intent.putExtra(BtCalls.EXTRA_NAME, BtCalls.deviceName(device))
+        startActivity(intent)
+    }
+
+    private class BtDeviceAdapter(
+        context: Context,
+        private val devices: List<BluetoothDevice>
+    ) : ArrayAdapter<BluetoothDevice>(context, R.layout.item_contact, devices) {
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val view = convertView ?: LayoutInflater.from(context).inflate(R.layout.item_contact, parent, false)
+            val device = devices[position]
+            val name = BtCalls.deviceName(device)
+            view.findViewById<TextView>(R.id.contact_name).text = name
+            view.findViewById<ImageView>(R.id.contact_avatar).setImageBitmap(
+                ContactAvatar.bitmap(context, device.address.toByteArray(), name, (52 * context.resources.displayMetrics.density).toInt())
+            )
+            view.findViewById<ImageView>(R.id.contact_state).visibility = View.GONE
+            return view
+        }
+    }
 
     private val onContactClickListener =
         AdapterView.OnItemClickListener { adapterView, _, i, _ ->
@@ -118,6 +167,20 @@ class ContactListFragment() : Fragment() {
             contactListView.onItemLongClickListener = onContactLongClickListener
         }
 
+        modeWifi = view.findViewById(R.id.modeWifi)
+        modeBt = view.findViewById(R.id.modeBt)
+        btPanel = view.findViewById(R.id.btPanel)
+        btStatusText = view.findViewById(R.id.btStatusText)
+        btAllowButton = view.findViewById(R.id.btAllowButton)
+        modeWifi.setOnClickListener { CallMode.set(requireContext(), CallMode.WIFI) }
+        modeBt.setOnClickListener { CallMode.set(requireContext(), CallMode.BLUETOOTH) }
+        view.findViewById<Button>(R.id.btPairButton).setOnClickListener {
+            startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+        }
+        btAllowButton.setOnClickListener {
+            requestBtPermission.launch(Manifest.permission.BLUETOOTH_CONNECT)
+        }
+
         fabScan.setOnClickListener {
             val intent = Intent(activity, QRScanActivity::class.java)
             startActivity(intent)
@@ -139,6 +202,10 @@ class ContactListFragment() : Fragment() {
         LocalBroadcastManager.getInstance(requireContext())
             .registerReceiver(refreshContactListReceiver, IntentFilter("refresh_contact_list"))
 
+        LocalBroadcastManager.getInstance(requireContext())
+            .registerReceiver(modeReceiver, IntentFilter(CallMode.CHANGED))
+
+        applyMode()
         refreshContactListBroadcast()
 
         return view
@@ -158,7 +225,64 @@ class ContactListFragment() : Fragment() {
         }
     }
 
+    private val modeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            applyMode()
+        }
+    }
+
+    private fun applyMode() {
+        val ctx = context ?: return
+        btMode = CallMode.isBluetooth(ctx)
+        modeWifi.isSelected = !btMode
+        modeBt.isSelected = btMode
+
+        if (btMode) {
+            collapseFab()
+            fab.visibility = View.GONE
+            btPanel.visibility = View.VISIBLE
+            contactListView.onItemClickListener = btClickListener
+            contactListView.onItemLongClickListener = null
+            BtCalls.startServer(ctx)
+            refreshBtList()
+        } else {
+            btPanel.visibility = View.GONE
+            contactListView.onItemClickListener = onContactClickListener
+            if (Database.getSettings().hideMenus) {
+                fab.visibility = View.GONE
+                contactListView.onItemLongClickListener = null
+            } else {
+                fab.visibility = View.VISIBLE
+                contactListView.onItemLongClickListener = onContactLongClickListener
+            }
+            refreshContactList()
+        }
+    }
+
+    private fun refreshBtList() {
+        val ctx = context ?: return
+        val adapter = BtCalls.adapter(ctx)
+        btAllowButton.visibility = View.GONE
+
+        if (adapter == null) {
+            btStatusText.setText(R.string.bt_unsupported)
+            contactListView.adapter = BtDeviceAdapter(ctx, emptyList())
+        } else if (!BtCalls.hasPermission(ctx)) {
+            btStatusText.setText(R.string.bt_permission_needed)
+            btAllowButton.visibility = View.VISIBLE
+            contactListView.adapter = BtDeviceAdapter(ctx, emptyList())
+        } else if (!adapter.isEnabled) {
+            btStatusText.setText(R.string.bt_off)
+            contactListView.adapter = BtDeviceAdapter(ctx, emptyList())
+        } else {
+            val devices = BtCalls.pairedPhones(ctx)
+            btStatusText.setText(if (devices.isEmpty()) R.string.bt_no_devices else R.string.bt_hint)
+            contactListView.adapter = BtDeviceAdapter(ctx, devices)
+        }
+    }
+
     override fun onDestroy() {
+        LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(modeReceiver)
         LocalBroadcastManager.getInstance(requireContext()).unregisterReceiver(refreshContactListReceiver)
         super.onDestroy()
     }
@@ -173,6 +297,12 @@ class ContactListFragment() : Fragment() {
         }
 
         MainService.refreshContacts(requireActivity())
+
+        if (btMode) {
+            // paired phones may have changed in the Bluetooth settings
+            BtCalls.startServer(requireContext())
+            refreshBtList()
+        }
     }
 
     private fun showPingAllButton(): Boolean {
@@ -292,6 +422,11 @@ class ContactListFragment() : Fragment() {
 
     private fun refreshContactList() {
         Log.d(this, "refreshContactList")
+
+        if (btMode) {
+            refreshBtList()
+            return
+        }
 
         val contacts = Database.getContacts().contactList
         val activity = requireActivity()

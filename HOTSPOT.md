@@ -21,6 +21,13 @@ Everything else (QR pairing, encryption, WebRTC calls, Bluetooth headset routing
 ## Glass-morphism design
 Dark, translucent look on every screen: `glass_bg.xml` (gradient with soft light blobs, used as the window background), `glass_card.xml`, `glass_pill.xml`, `glass_dialog.xml`, `glass_button.xml`, and theme styles in `values/themes.xml` and `values/styles.xml` (popup menus, dialogs, tabs). The app is dark-only now; the old Night Mode setting no longer changes colors.
 
+## Bluetooth mode, widget and notification controls
+- `BtCall.kt`: Bluetooth calls. Paired phones connect over a Bluetooth (RFCOMM) socket; messages CALL / ACCEPT / HANGUP / AUDIO; audio is 16 kHz mono G.711 mu-law (128 kbit/s) with echo cancellation and noise suppression when the phone offers them. Only paired phones may call.
+- `BtCallActivity.kt`: call screen for Bluetooth calls. Audio routing (headset, earpiece, speaker) reuses `RTCAudioManager`.
+- `CallMode.kt`: the selected mode (Wi-Fi or Bluetooth) and online/offline state. Incoming calls are accepted on both networks while online.
+- `QuickWidgetProvider.kt`, `ControlReceiver.kt`, `MainService.kt`: home screen widget, notification actions, and the offline notification.
+- Home screen: mode buttons in `ContactListFragment.kt`.
+
 ## Build
 Needs JDK 17 and the Android SDK (platform 34, build tools 35).
 

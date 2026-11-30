@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/call_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="72dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/btAvatar"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:padding="6dp"
+            android:background="@drawable/glass_ring"
+            android:layout_marginBottom="20dp"
+            android:contentDescription="Contact picture" />
+
+        <TextView
+            android:id="@+id/btName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxWidth="320dp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="32sp"
+            android:fontFamily="sans-serif-light" />
+
+        <TextView
+            android:id="@+id/btStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textColor="#B3FFFFFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="@string/bt_call_via"
+            android:textColor="#80FFFFFF"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="vertical"
+        android:paddingBottom="44dp">
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:id="@+id/btSecondaryRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp"
+            android:layout_marginHorizontal="24dp"
+            app:justifyContent="space_evenly">
+
+            <LinearLayout style="@style/CallSlot">
+                <d.d.meshenger.SlotImageButton
+                    android:id="@+id/btMute"
+                    style="@style/CallSecondaryButton"
+                    android:src="@drawable/ic_mic_on"
+                    android:contentDescription="switch microphone on/off" />
+                <TextView style="@style/CallLabel" android:text="@string/label_mute" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/CallSlot">
+                <d.d.meshenger.SlotImageButton
+                    android:id="@+id/btSpeaker"
+                    style="@style/CallSecondaryButton"
+                    android:src="@drawable/ic_audio_device_speakerphone"
+                    android:contentDescription="speakerphone" />
+                <TextView style="@style/CallLabel" android:text="@string/label_speaker" />
+            </LinearLayout>
+        </com.google.android.flexbox.FlexboxLayout>
+
+        <com.google.android.flexbox.FlexboxLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24dp"
+            app:justifyContent="space_evenly">
+
+            <LinearLayout style="@style/CallSlot">
+                <d.d.meshenger.SlotImageButton
+                    android:id="@+id/btDecline"
+                    style="@style/CallPrimaryButton"
+                    android:background="@drawable/call_btn_decline"
+                    android:src="@drawable/ic_call_hangup"
+                    android:contentDescription="end call" />
+                <TextView
+                    android:id="@+id/btDeclineLabel"
+                    style="@style/CallLabel"
+                    android:text="@string/label_end" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/CallSlot">
+                <d.d.meshenger.SlotImageButton
+                    android:id="@+id/btAccept"
+                    style="@style/CallPrimaryButton"
+                    android:background="@drawable/call_btn_accept"
+                    android:src="@drawable/ic_call_accept"
+                    android:contentDescription="accept call" />
+                <TextView style="@style/CallLabel" android:text="@string/label_accept" />
+            </LinearLayout>
+        </com.google.android.flexbox.FlexboxLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -17,6 +17,7 @@ import android.os.Binder
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.provider.ContactsContract
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
@@ -48,6 +49,12 @@ class MainService : Service(), Runnable {
         super.onCreate()
         // handle incoming connections
         Thread(this).start()
+
+        instance = this
+        CallMode.setOnline(applicationContext, true)
+        ControlReceiver.cancelOfflineNotification(applicationContext)
+        BtCalls.startServer(applicationContext)
+        QuickWidgetProvider.updateAll(applicationContext)
 
         networkBinder = LocalNetworkBinder(applicationContext).also { it.start() }
         discovery = Discovery(applicationContext) { contact, changed -> onContactDiscovered(contact, changed) }
@@ -103,7 +110,15 @@ class MainService : Service(), Runnable {
             PendingIntent.getActivity(this, 0, notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT)
         }
 
+        val bluetooth = CallMode.isBluetooth(this)
         return NotificationCompat.Builder(applicationContext, channelId)
+            .setSubText(getString(if (bluetooth) R.string.notification_mode_bluetooth else R.string.notification_mode_wifi))
+            .addAction(0, (if (!bluetooth) "● " else "") + getString(R.string.mode_wifi_short),
+                ControlReceiver.pending(this, ControlReceiver.ACTION_MODE_WIFI, 1))
+            .addAction(0, (if (bluetooth) "● " else "") + getString(R.string.mode_bluetooth),
+                ControlReceiver.pending(this, ControlReceiver.ACTION_MODE_BLUETOOTH, 2))
+            .addAction(0, getString(R.string.go_offline),
+                ControlReceiver.pending(this, ControlReceiver.ACTION_TOGGLE_ONLINE, 3))
             .setSilent(true)
             .setOngoing(true)
             .setShowWhen(showSinceWhen)
@@ -122,6 +137,12 @@ class MainService : Service(), Runnable {
         isServerSocketRunning = false
         discovery?.stop()
         networkBinder?.stop()
+        BtCalls.stopServer()
+        instance = null
+        if (!CallMode.isOnline(this)) {
+            // gone offline: the "listening" notification must not stay behind
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+        }
 
         // say goodbye
         if (Database.isDatabaseLoaded() && serverSocket != null && serverSocket!!.isBound && !serverSocket!!.isClosed) {
@@ -225,9 +246,9 @@ class MainService : Service(), Runnable {
     private fun updateNotification() {
         Log.d(this, "updateNotification()")
 
-        val events = Database.getEvents()
         val manager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        val message = if (events.eventList.isEmpty() || events.eventsMissed == 0) {
+        val events = if (Database.isDatabaseLoaded()) Database.getEvents() else null
+        val message = if (events == null || events.eventList.isEmpty() || events.eventsMissed == 0) {
             // default message
             resources.getText(R.string.listen_for_incoming_calls).toString()
         } else {
@@ -325,6 +346,9 @@ class MainService : Service(), Runnable {
         Log.i(this, "shutdown()")
         val notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         notificationManager.cancel(NOTIFICATION_ID)
+        CallMode.setOnline(applicationContext, false)
+        ControlReceiver.showOfflineNotification(applicationContext)
+        QuickWidgetProvider.updateAll(applicationContext)
         stopSelf()
     }
 
@@ -333,6 +357,22 @@ class MainService : Service(), Runnable {
     }
 
     companion object {
+        @Volatile
+        private var instance: MainService? = null
+
+        // rebuild the notification (mode or state changed)
+        fun refreshNotification() {
+            val service = instance ?: return
+            if (!CallMode.isOnline(service)) {
+                return
+            }
+            Handler(Looper.getMainLooper()).post {
+                if (instance === service && CallMode.isOnline(service)) {
+                    service.updateNotification()
+                }
+            }
+        }
+
         const val SERVER_PORT = 10001
         private const val START_FOREGROUND_ACTION = "START_FOREGROUND_ACTION"
         private const val STOP_FOREGROUND_ACTION = "STOP_FOREGROUND_ACTION"

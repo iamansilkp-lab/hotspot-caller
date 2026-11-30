@@ -25,6 +25,19 @@ object IncomingCallNotifier {
     private const val NOTIFICATION_ID = 4201
 
     fun show(context: Context, contact: Contact) {
+        val intent = Intent(context, CallActivity::class.java)
+        intent.action = "ACTION_INCOMING_CALL"
+        intent.putExtra("EXTRA_CONTACT", contact)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        post(context, contact.name, ContactAvatar.bitmap(context, contact.publicKey, contact.name, 128), intent)
+    }
+
+    // Bluetooth call: the avatar key is the device address
+    fun showIntent(context: Context, name: String, avatarKey: ByteArray, intent: Intent) {
+        post(context, name, ContactAvatar.bitmap(context, avatarKey, name, 128), intent)
+    }
+
+    private fun post(context: Context, title: String, avatar: android.graphics.Bitmap, intent: Intent) {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
@@ -39,22 +52,17 @@ object IncomingCallNotifier {
                     .createNotificationChannel(channel)
             }
 
-            val intent = Intent(context, CallActivity::class.java)
-            intent.action = "ACTION_INCOMING_CALL"
-            intent.putExtra("EXTRA_CONTACT", contact)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-
             val pending = PendingIntent.getActivity(
                 context, NOTIFICATION_ID, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-            val caller = Person.Builder().setName(contact.name).build()
+            val caller = Person.Builder().setName(title).build()
             val builder = NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_call_accept)
-                .setContentTitle(contact.name)
+                .setContentTitle(title)
                 .setContentText(context.getString(R.string.call_incoming))
-                .setLargeIcon(ContactAvatar.bitmap(context, contact.publicKey, contact.name, 128))
+                .setLargeIcon(avatar)
                 .setCategory(NotificationCompat.CATEGORY_CALL)
                 .setPriority(NotificationCompat.PRIORITY_MAX)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)

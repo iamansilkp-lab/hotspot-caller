@@ -81,6 +81,7 @@ object SpeedDial {
     fun refresh(context: Context) {
         try {
             val contacts = Database.getContacts().contactList.toList()
+            QuickWidgetProvider.saveSnapshot(context, contacts)
             val shortcuts = contacts.map { build(context, it) }
             val max = ShortcutManagerCompat.getMaxShortcutCountPerActivity(context)
             ShortcutManagerCompat.setDynamicShortcuts(context, shortcuts.take(minOf(max, 4)))

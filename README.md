@@ -6,7 +6,7 @@ Hotspot Caller is for the moment you are out walking with a friend, mobile data 
 
 It is a fork of the open-source [Meshenger](https://github.com/meshenger-app/meshenger-android) by the Meshenger contributors, with automatic contact discovery for hotspots and a phone-style call screen.
 
-<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/details.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
+<img src="docs/hotspot-screenshots/contacts.png" width="220"> <img src="docs/hotspot-screenshots/call.png" width="220"> <img src="docs/hotspot-screenshots/bluetooth-mode.png" width="220"> <img src="docs/hotspot-screenshots/widget.png" width="220"> <img src="docs/hotspot-screenshots/details.png" width="220"> <img src="docs/hotspot-screenshots/app-icon.png" width="220">
 
 ## Download
 
@@ -16,6 +16,11 @@ On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unkn
 
 ## Features
 
+- **Two ways to connect, chosen with a button on the home screen:**
+  - **Wi-Fi / Hotspot:** one phone's hotspot or a shared Wi-Fi (no internet needed).
+  - **Bluetooth:** phone to phone over Bluetooth, no Wi-Fi at all. Pair the two phones in Android's Bluetooth settings once, then tap the other phone to call. *New and experimental: see Limitations.*
+- **Home screen widget:** pick the mode, go online or offline, and call a contact (or a paired phone) with one tap.
+- **Notification controls:** switch mode or go offline/online straight from the notification shade.
 - **Live, full-duplex voice calls** like a normal phone call. Works with Bluetooth headsets.
 - **No internet, no accounts, no servers.** Calls go directly from phone to phone, encrypted.
 - **Works on a hotspot.** Phones on a hotspot get a new IP address every time. The app finds your contacts again automatically, so you scan each other's QR code only once.
@@ -26,7 +31,15 @@ On your phone: open the link, tap `HotspotCaller-*.apk`, and allow "Install unkn
 - **Speed dial:** put a contact on your home screen and call with one tap. The app offers this right after you scan a QR code. You can also long-press a contact, or long-press the app icon.
 - Video calls and everything else Meshenger offers.
 
-## How to use
+## How to use (Bluetooth mode)
+
+1. On both phones, pair them in Android **Settings > Bluetooth** (the home screen has a "Pair new phone" button that opens it).
+2. Open Hotspot Caller on both phones and tap **Bluetooth** on the home screen.
+3. Tap the other phone in the list to call. Your Bluetooth headsets keep working: the app sends the call audio to the headset.
+
+Bluetooth range is about 10 meters, and the sound is telephone quality.
+
+## How to use (Wi-Fi / Hotspot)
 
 1. Install the app on both phones.
 2. On each phone, open the app, then show your QR code (round button) on one phone and scan it with the other. Do this in both directions, so each phone has the other as a contact.
@@ -61,6 +74,7 @@ How the discovery works, in short: each phone sends a small UDP announcement (po
 - Contacts from the original Meshenger do not carry over. Pair again by QR code.
 - Contact pictures are not part of the backup file.
 - Some phones stop apps in the background to save battery. If calls do not arrive, turn off battery optimization for the app.
+- **Bluetooth mode is new.** It has been built and its screens checked, but the audio has not yet been tested between two real phones. Range is about 10 meters. Please report problems.
 - This is a debug-signed build, not yet on the Play Store.
 
 ## Build from source
